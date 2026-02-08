@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine? 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff6b9d 0%, #ffa06b 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 40px;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  animation: slideInUp 0.8s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 15px;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: fadeInScale 0.8s ease-out 0.2s both;
+}
+
+h2 {
+  font-size: 2.2em;
+  margin: 20px 0;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: fadeInScale 0.8s ease-out 0.3s both;
+}
+
+p {
+  font-size: 1.2em;
+  line-height: 1.8;
+  margin: 20px 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  color: #ff6b9d;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: slideInUp 0.8s ease-out 0.5s both;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+.emoji-animation {
+  font-size: 4em;
+  margin: 20px 0;
+  animation: bounce 0.8s ease-out;
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 6s infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(100px);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 20px;
+  animation: sparkleAnimation 2s infinite;
+}
+
+@keyframes sparkleAnimation {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ff69b4;
+  animation: confettiFall 3s ease-in forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(100vh) rotateZ(360deg);
+    opacity: 0;
+  }
+}
+
+.success-message {
+  font-size: 1.5em;
+  margin-top: 20px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+  <h1>Hey Alexa 💕</h1>
+  <p>
+    I have something to tell you.  
+    Something I should've said sooner.
+  </p>
+  <button onclick="next()">Open my heart 💌</button>
+</div>
+
+<script>
+let step = 0;
+
+function next() {
+  const c = document.getElementById("content");
+
+  if (step === 0) {
+    c.innerHTML = `
+      <h1>From The Start ✨</h1>
+      <p>
+        You came into my life and changed everything.  
+        Every day with you feels like a gift.
+      </p>
+      <button onclick="next()">Next 💭</button>
+    `;
+  }
+  else if (step === 1) {
+    c.innerHTML = `
+      <h1>You Make Me Smile 😊</h1>
+      <p>
+        Your laugh is contagious.  
+        Your kindness inspires me.  
+        Your presence makes everything better.
+      </p>
+      <button onclick="next()">Keep going 💫</button>
+    `;
+  }
+  else if (step === 2) {
+    c.innerHTML = `
+      <h1>I Want You To Know 💖</h1>
+      <p>
+        I think about you all the time.  
+        I want to be there for you.  
+        I want to build something real with you.
+      </p>
+      <button onclick="next()">Almost there ⏳</button>
+    `;
+  }
+  else if (step === 3) {
+    c.innerHTML = `
+      <h1>This Valentine's Day 🌹</h1>
+      <p>
+        I don't want this to be just a moment.  
+        I want you in my life, for real.  
+        Every day, every moment.
+      </p>
+      <button onclick="next()">The question 💕</button>
+    `;
+  }
+  else if (step === 4) {
+    c.innerHTML = `
+      <h1>Alexa 💘</h1>
+      <div class="emoji-animation">💕</div>
+      <h2>Will you be my girlfriend?</h2>
+      <p>Let's do this together.</p>
+      <div class="button-group">
+        <button onclick="yes()">Yes! 💕</button>
+        <button onclick="yes()">Yes, absolutely! 💖</button>
+      </div>
+    `;
+  }
+  step++;
+}
+
+function yes() {
+  const c = document.getElementById("content");
+  c.innerHTML = `
+    <div class="emoji-animation">❤️✨❤️</div>
+    <h1>YES! I'M THE LUCKIEST! 💕</h1>
+    <p>You just made me the happiest person alive!</p>
+    <h2 class="success-message">Happy Valentine's Day, Beautiful 🌹</h2>
+  `;
+  
+  // Confetti explosion
+  createConfetti();
+}
+
+function createConfetti() {
+  for (let i = 0; i < 50; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.top = "-10px";
+    confetti.style.background = randomColor();
+    confetti.style.animationDelay = Math.random() * 0.5 + "s";
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3500);
+  }
+}
+
+function randomColor() {
+  const colors = ["#ff69b4", "#ff1493", "#ff6b9d", "#ffa06b", "#ffb6c1", "#ff006e"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// Floating hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 500);
+
+// Sparkles
+setInterval(() => {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.innerHTML = "✨";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.animationDuration = Math.random() * 2 + 1 + "s";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 3000);
+}, 800);
+</script>
+
+</body>
+</html>
